@@ -57,5 +57,7 @@ Vite와 React 프로젝트에 Tailwind CSS를 설치하고 설정하는 전체 �
 - `chore: Initial project setup and documents`
 - `chore: Add Vite and Node.js setup files`
 - `feat: Setup Tailwind CSS configuration (AI-assisted, NPM error resolved)`
-
+- 'feat: Implement TodoForm with core features (deadline, category, priority)' 
 ---
+### **4. Create 기능 구현 (핵심 기능 3가지 포함)**
+//... (이전 안내에서 제시된 Create 기능 관련 상세 내용, 프롬프트, AI 활용 구체성 기록)
