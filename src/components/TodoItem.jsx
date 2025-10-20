@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const priorityClasses = {
   High: 'bg-red-500',
@@ -6,7 +6,39 @@ const priorityClasses = {
   Low: 'bg-green-500',
 };
 
-const TodoItem = ({ todo, toggleTodo, removeTodo }) => {
+const TodoItem = ({ todo, toggleTodo, removeTodo, updateTodo }) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editText, setEditText] = useState(todo.text);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isEditing) {
+      inputRef.current.focus();
+    }
+  }, [isEditing]);
+
+  const handleDoubleClick = () => {
+    setIsEditing(true);
+  };
+
+  const handleUpdate = () => {
+    if (editText.trim() === '') {
+      removeTodo(todo.id);
+    } else {
+      updateTodo(todo.id, editText);
+    }
+    setIsEditing(false);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      handleUpdate();
+    } else if (e.key === 'Escape') {
+      setEditText(todo.text);
+      setIsEditing(false);
+    }
+  };
+
   return (
     <li
       className={`flex flex-col p-4 mb-2 rounded-lg shadow-sm transition-colors ${
@@ -14,13 +46,26 @@ const TodoItem = ({ todo, toggleTodo, removeTodo }) => {
       }`}
     >
       <div className="flex items-center justify-between">
-        <span
-          className={`cursor-pointer text-lg ${todo.completed ? 'line-through' : ''}`}
-          onClick={() => toggleTodo(todo.id)}
-        >
-          {todo.text}
-        </span>
-        <div className="flex items-center space-x-2">
+        {isEditing ? (
+          <input
+            ref={inputRef}
+            type="text"
+            value={editText}
+            onChange={(e) => setEditText(e.target.value)}
+            onBlur={handleUpdate}
+            onKeyDown={handleKeyDown}
+            className="w-full text-lg px-2 py-1 border rounded"
+          />
+        ) : (
+          <span
+            className={`cursor-pointer text-lg ${todo.completed ? 'line-through' : ''}`}
+            onDoubleClick={handleDoubleClick}
+            onClick={() => toggleTodo(todo.id)}
+          >
+            {todo.text}
+          </span>
+        )}
+        <div className="flex items-center space-x-2 ml-4">
           {todo.priority && <div className={`w-4 h-4 rounded-full ${priorityClasses[todo.priority]}`}></div>}
           <button
             onClick={() => removeTodo(todo.id)}

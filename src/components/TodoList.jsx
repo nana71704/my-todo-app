@@ -1,7 +1,7 @@
 import React from 'react';
 import TodoItem from './TodoItem.jsx';
 
-const TodoList = ({ todos, removeTodo, toggleTodo }) => {
+const TodoList = ({ todos, removeTodo, toggleTodo, updateTodo }) => {
   return (
     <div className="max-w-2xl mx-auto">
       <ul className="bg-white rounded-lg shadow-md p-4">
@@ -12,6 +12,7 @@ const TodoList = ({ todos, removeTodo, toggleTodo }) => {
               todo={todo}
               toggleTodo={toggleTodo}
               removeTodo={removeTodo}
+              updateTodo={updateTodo}
             />
           ))
         ) : (

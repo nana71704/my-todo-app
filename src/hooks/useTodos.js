@@ -39,7 +39,15 @@ const useTodos = () => {
     );
   };
 
-  return { todos, addTodo, removeTodo, toggleTodo };
+  const updateTodo = (id, newText) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText } : todo
+      )
+    );
+  };
+
+  return { todos, addTodo, removeTodo, toggleTodo, updateTodo };
 };
 
 export default useTodos;
