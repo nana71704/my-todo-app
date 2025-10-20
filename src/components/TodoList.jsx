@@ -3,7 +3,7 @@ import TodoItem from './TodoItem.jsx';
 
 const TodoList = ({ todos, removeTodo, toggleTodo, updateTodo }) => {
   return (
-    <div className="max-w-2xl mx-auto">
+    <div>
       <ul className="bg-white rounded-lg shadow-md p-4">
         {todos.length > 0 ? (
           todos.map((todo) => (

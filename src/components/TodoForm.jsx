@@ -50,9 +50,11 @@ const TodoForm = ({ addTodo }) => {
           <option>Low</option>
         </select>
       </div>
-      <button type="submit" className="mt-4 w-full bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition-colors">
-        Add Todo
-      </button>
+      <div className="md:col-span-2 flex justify-end">
+        <button type="submit" className="mt-4 w-full md:w-auto bg-blue-500 text-white p-2 rounded-lg hover:bg-blue-600 transition-colors">
+          Add Todo
+        </button>
+      </div>
     </form>
   );
 };

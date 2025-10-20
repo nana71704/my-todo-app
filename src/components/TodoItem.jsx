@@ -41,11 +41,17 @@ const TodoItem = ({ todo, toggleTodo, removeTodo, updateTodo }) => {
 
   return (
     <li
-      className={`flex flex-col p-4 mb-2 rounded-lg shadow-sm transition-colors ${
+      className={`flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 mb-2 rounded-lg shadow-sm transition-colors ${
         todo.completed ? 'bg-gray-200 text-gray-500' : 'bg-white'
       }`}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center flex-grow mb-2 sm:mb-0">
+        <input
+          type="checkbox"
+          checked={todo.completed}
+          onChange={() => toggleTodo(todo.id)}
+          className="mr-4"
+        />
         {isEditing ? (
           <input
             ref={inputRef}
@@ -57,30 +63,31 @@ const TodoItem = ({ todo, toggleTodo, removeTodo, updateTodo }) => {
             className="w-full text-lg px-2 py-1 border rounded"
           />
         ) : (
-          <span
-            className={`cursor-pointer text-lg ${todo.completed ? 'line-through' : ''}`}
-            onDoubleClick={handleDoubleClick}
-            onClick={() => toggleTodo(todo.id)}
-          >
-            {todo.text}
-          </span>
+          <div className="flex flex-col flex-grow">
+            <span
+              className={`cursor-pointer text-lg ${todo.completed ? 'line-through' : ''}`}
+              onDoubleClick={handleDoubleClick}
+            >
+              {todo.text}
+            </span>
+            {(todo.dueDate || todo.category) && (
+              <div className="mt-1 text-sm text-gray-600 flex items-center space-x-4">
+                {todo.dueDate && <span>Due: {todo.dueDate}</span>}
+                {todo.category && <span className="font-semibold">{todo.category}</span>}
+              </div>
+            )}
+          </div>
         )}
-        <div className="flex items-center space-x-2 ml-4">
-          {todo.priority && <div className={`w-4 h-4 rounded-full ${priorityClasses[todo.priority]}`}></div>}
-          <button
-            onClick={() => removeTodo(todo.id)}
-            className="px-3 py-1 text-white bg-red-500 rounded-lg hover:bg-red-600"
-          >
-            삭제
-          </button>
-        </div>
       </div>
-      {(todo.dueDate || todo.category) && (
-        <div className="mt-2 text-sm text-gray-600 flex items-center space-x-4">
-          {todo.dueDate && <span>Due: {todo.dueDate}</span>}
-          {todo.category && <span className="font-semibold">{todo.category}</span>}
-        </div>
-      )}
+      <div className="flex items-center space-x-3 flex-shrink-0 ml-0 sm:ml-4 mt-2 sm:mt-0">
+        {todo.priority && <div className={`w-4 h-4 rounded-full ${priorityClasses[todo.priority]}`}></div>}
+        <button
+          onClick={() => removeTodo(todo.id)}
+          className="px-3 py-1 text-white bg-red-500 rounded-lg hover:bg-red-600"
+        >
+          삭제
+        </button>
+      </div>
     </li>
   );
 };
