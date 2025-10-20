@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const useTodos = () => {
   const [todos, setTodos] = useState([]);
@@ -22,30 +22,30 @@ const useTodos = () => {
     }
   }, [todos]);
 
-  const addTodo = (todo) => {
-    const newTodo = { id: Date.now(), completed: false, ...todo };
-    setTodos([...todos, newTodo]);
-  };
+  const addTodo = useCallback((todo) => {
+    const newTodo = { id: crypto.randomUUID(), completed: false, ...todo };
+    setTodos(prevTodos => [...prevTodos, newTodo]);
+  }, []);
 
-  const removeTodo = (id) => {
-    setTodos(todos.filter((todo) => todo.id !== id));
-  };
+  const removeTodo = useCallback((id) => {
+    setTodos(prevTodos => prevTodos.filter((todo) => todo.id !== id));
+  }, []);
 
-  const toggleTodo = (id) => {
-    setTodos(
-      todos.map((todo) =>
+  const toggleTodo = useCallback((id) => {
+    setTodos(prevTodos =>
+      prevTodos.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo
       )
     );
-  };
+  }, []);
 
-  const updateTodo = (id, newText) => {
-    setTodos(
-      todos.map((todo) =>
+  const updateTodo = useCallback((id, newText) => {
+    setTodos(prevTodos =>
+      prevTodos.map((todo) =>
         todo.id === id ? { ...todo, text: newText } : todo
       )
     );
-  };
+  }, []);
 
   return { todos, addTodo, removeTodo, toggleTodo, updateTodo };
 };

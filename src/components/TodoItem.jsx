@@ -23,7 +23,7 @@ const TodoItem = ({ todo, toggleTodo, removeTodo, updateTodo }) => {
 
   const handleUpdate = () => {
     if (editText.trim() === '') {
-      removeTodo(todo.id);
+      setEditText(todo.text);
     } else {
       updateTodo(todo.id, editText);
     }
@@ -92,4 +92,4 @@ const TodoItem = ({ todo, toggleTodo, removeTodo, updateTodo }) => {
   );
 };
 
-export default TodoItem;
+export default React.memo(TodoItem);
