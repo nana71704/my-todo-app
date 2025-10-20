@@ -1,8 +1,9 @@
-// postcss.config.js (최신 Tailwind CSS + CommonJS/Vite 호환 형식)
-module.exports = {
-  plugins: [
-    require('tailwindcss'),
-    require('autoprefixer'),
-    // require('@tailwindcss/postcss') // Tailwind 3.x 버전부터는 이 라인이 불필요할 수 있습니다.
-  ],
-};
+// postcss.config.js (ES Module 형식으로 Vite와 완벽 호환)
+export default {
+  plugins: {
+    'tailwindcss/nesting': {}, // 최신 Tailwind/PostCSS 설정 추가
+    tailwindcss: {},
+    autoprefixer: {},
+    // @tailwindcss/postcss 설치는 이미 npm install -D 명령으로 했으므로 config에는 포함하지 않음
+  },
+}
