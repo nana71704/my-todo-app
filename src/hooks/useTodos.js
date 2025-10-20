@@ -22,8 +22,8 @@ const useTodos = () => {
     }
   }, [todos]);
 
-  const addTodo = (text) => {
-    const newTodo = { id: Date.now(), text, completed: false };
+  const addTodo = (todo) => {
+    const newTodo = { id: Date.now(), completed: false, ...todo };
     setTodos([...todos, newTodo]);
   };
 
