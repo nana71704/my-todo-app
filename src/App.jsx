@@ -20,3 +20,17 @@ function App() {
 }
 
 export default App;
+
+// 우선순위에 따라 Tailwind CSS 클래스를 반환하는 함수
+const getPriorityStyles = (priority) => {
+  switch (priority) {
+    case 'High':
+      return 'bg-red-600 text-white font-bold'; // 빨간색: 가장 중요
+    case 'Medium':
+      return 'bg-yellow-400 text-black'; // 노란색: 보통 중요
+    case 'Low':
+      return 'bg-green-500 text-white'; // 녹색: 중요도 낮음
+    default:
+      return 'bg-gray-400 text-white'; // 기본값 (설정 안 됐을 경우)
+  }
+};

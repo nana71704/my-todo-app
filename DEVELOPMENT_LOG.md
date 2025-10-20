@@ -66,8 +66,21 @@ ToDoItem 컴포넌트를 수정해서 내용을 더블 클릭하면 입력 필�
 
      
 ---
-## ## Git 커밋 히스토리 (현재까지)
+### **8. 최종 환경 설정 오류 해결 (제출 직전)**
 
+**작업 내용:** npm run dev 실행 시 발생하는 PostCSS 플러그인 충돌 오류 해결.
+
+**Gemini CLI 사용 프롬프트 (오류 해결):** [여기에 PostCSS 오류 해결을 요청했던 프롬프트를 기록]
+
+**도전 과제 및 문제 해결 (학습 내용 획득):**
+- **문제:** `[plugin:vite:css] It looks like you're trying to use 'tailwindcss' directly as a PostCSS plugin...` 오류가 지속됨. [참고: image\_2271fe.png]
+- **해결:** 여러 번의 시도 끝에, 최종적으로 `postcss.config.js` 파일을 **가장 단순한 ES Module 표준 형식**으로 교체하고 (`export default { plugins: { ... } }`), **불필요한 패키지 설치 오류를 피함**으로써 Vite가 Tailwind CSS를 정상적으로 로드하도록 설정함.
+- **학습 내용:** 최신 프론트엔드 환경에서 `package.json`의 `"type"` 설정과 PostCSS 설정 파일 형식 간의 충돌이 빈번하며, **공식 문서의 가장 단순한 표준 형식**을 따르는 것이 최선임을 재확인함.
+
+**Git 커밋:**
+- `fix: Final clean-up of postcss.config.js to simple ES Module format`
+
+---------------
 ## ## Git 커밋 히스토리 (현재까지)
 
 - 'chore: Initial project setup and documents'
