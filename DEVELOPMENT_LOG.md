@@ -64,21 +64,24 @@ ToDoItem 컴포넌트를 수정해서 내용을 더블 클릭하면 입력 필�
     2. **사용자 경험:** 마감일 알림 기능 또는 작업 완료 시 애니메이션 추가.
     3. **코드 품질:** Jest/Testing Library를 사용하여 테스트 코드 커버리지 확보.
 
-    
-#### **4. Git 커밋 히스토리 (현재까지)**
-- `chore: Initial project setup and documents`
-- `chore: Add Vite and Node.js setup files`
-- `feat: Setup Tailwind CSS configuration (AI-assisted, NPM error resolved)`
-- 'feat: Implement TodoForm with core features (deadline, category, priority)' 
+     
 ---
+## ## Git 커밋 히스토리 (현재까지)
+
 ## ## Git 커밋 히스토리 (현재까지)
 
 - 'chore: Initial project setup and documents'
 - 'chore: Add Vite and Node.js setup files'
-- 'feat: Setup Tailwind CSS configuration (AI-assisted)'
-- 'fix: Resolve esbuild JSX parsing error by renaming files to .jsx and updating vite.config.js (AI-assisted)'
-- 'feat: Implement initial ToDoList Read functionality using LocalStorage (with Gemini CLI)'
+- 'feat: Setup Tailwind CSS configuration (AI-assisted, NPM error resolved)'  <-- AI 활용 명시
+- 'fix: Resolve esbuild JSX parsing error by renaming files to .jsx and updating vite.config.js (AI-assisted)'  <-- AI 활용 명시
+- 'feat: Implement initial ToDoList Read functionality using LocalStorage (with Gemini CLI)'  <-- AI 활용 명시
 - 'feat: Implement TodoForm with core features (deadline, category, priority)'
 - 'feat: Implement task deletion functionality (Delete)'
 - 'feat: Implement task editing functionality (Update)'
 - 'style: Apply responsive design using Tailwind CSS (Meets UI requirement)'
+- 'test: Add basic unit tests for useTodos hook'
+- 'style: Add detailed comments to TodoForm.jsx for clarity'
+- 'refactor: Standardize variable naming conventions'
+- 'chore: Add ESLint configuration file'
+- 'docs: Enhance README.md with AI usage and installation details'
+- 'docs: Finalize development log with all features, learning content, and project final assessment'
